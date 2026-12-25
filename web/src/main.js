@@ -6,6 +6,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { WrapGeometry, flatten } from './wrap.js';
 import { HEIGHT, Problem, isModel, openFiles, openUrl, prepare } from './model.js';
+import { isProject, pack, unpack } from './project.js';
 import { applyLook, inkMaterial, openImage } from './ink.js';
 
 const $ = (id) => document.getElementById(id);
@@ -37,6 +38,8 @@ const skinMaterial = new MeshStandardMaterial({ color: '#c99b80', roughness: 0.6
 
 let model = null; // what prepare() returns, plus the mesh on screen
 let source = null, turn = new Matrix4();
+let modelFiles = null; // the uploaded files, or null for the base human
+let bodyColor = null, projectName = 'my-tattoo', inFile = '[]'; // inFile: the tattoos as last saved or opened
 const arts = new Map(); // image id -> what openImage() returns
 let tattoos = []; // plain data, so undo can copy it
 const views = new Map(); // tattoo id -> { material, meshes, fine }
@@ -474,6 +477,7 @@ async function addTattoo(blob, name) {
 /** Gives the body one color. null brings back the model's own colors and textures. */
 function paint(color) {
   if (!model) return;
+  bodyColor = color;
   if (color) skinMaterial.color.set(color);
   if (model.shown) scene.remove(model.shown);
   model.shown = color ? model.plain : model.root;
@@ -520,7 +524,7 @@ function show(next, turned = false) {
   look(1);
 }
 
-async function useModel(open) {
+async function useModel(open, files = null) {
   $('models').close();
   await busy('Opening model', async () => {
     const opened = await open();
@@ -528,6 +532,7 @@ async function useModel(open) {
     const same = opened === source;
     source = opened;
     turn = new Matrix4();
+    modelFiles = files;
     show(next, same);
   });
 }
@@ -539,10 +544,22 @@ function turnModel(axis) {
   });
 }
 
+/** Copies files into memory, so they can still be saved after they are moved or changed. */
+const keep = (files) => Promise.all(files.map(async (f) => new File([await f.arrayBuffer()], f.name)));
+async function takeModel(files) {
+  try {
+    files = await keep(files);
+  } catch {
+    return toast('That file can\'t be read. Try choosing it again.');
+  }
+  return useModel(() => openFiles(files), files);
+}
+
 async function takeFiles(files) {
   files = [...files];
   if (!files.length) return;
-  if (files.some(isModel)) return useModel(() => openFiles(files));
+  if (files.some(isProject)) return openProject(files.find(isProject));
+  if (files.some(isModel)) return takeModel(files);
   for (const f of files) await busy('Adding tattoo', () => addTattoo(f, f.name.replace(/\.[^.]+$/, '') || 'Image'));
 }
 
@@ -557,7 +574,7 @@ const act = (id, change) => $(id).addEventListener('click', () => { edit(change)
 
 $('add').onclick = $('addMore').onclick = () => $('image').click();
 $('image').onchange = (e) => { takeFiles(e.target.files); e.target.value = ''; };
-$('file').onchange = (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) useModel(() => openFiles(f)); };
+$('file').onchange = (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) f.some(isProject) ? takeFiles(f) : takeModel(f); };
 document.querySelectorAll('[data-art]').forEach((b) => b.addEventListener('click', () => busy('Adding tattoo', async () => {
   const answer = await fetch(`art/${b.dataset.art}.webp`);
   if (!answer.ok) throw new Problem('The design didn\'t load. Check your connection.');
@@ -651,26 +668,79 @@ $('anyColor').oninput = (e) => paint(e.target.value);
 $('original').onclick = () => paint(null);
 canvas.addEventListener('pointerdown', () => { $('help').hidden = true; }, { once: true });
 
+// ------------------------------------------------------------------ project files
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+function saveProject() {
+  if (!model) return;
+  $('projects').close();
+  return busy('Saving project', async () => {
+    const state = JSON.stringify(tattoos), images = new Map();
+    for (const { art } of tattoos) if (!images.has(art)) images.set(art, await arts.get(art).file());
+    const blob = await pack({ tattoos: JSON.parse(state), images, color: bodyColor, model: modelFiles && { files: modelFiles, turn: turn.toArray() } });
+    download(blob, `${projectName}.tattoo`);
+    inFile = state;
+  });
+}
+
+async function openProject(file) {
+  $('projects').close();
+  $('models').close();
+  if (tattoos.length && JSON.stringify(tattoos) !== inFile && !confirm('Open this project? The tattoos you have now will be replaced, and they aren\'t saved.')) return;
+  await busy('Opening project', async () => {
+    // Everything is read first, so a bad file leaves the current work alone.
+    const project = await unpack(file);
+    const opened = new Map();
+    for (const [id, blob] of project.images) opened.set(id, await openImage(blob));
+    const root = project.model ? await openFiles(project.model.files) : human ??= await openUrl('human.glb');
+    const turned = new Matrix4();
+    if (project.model) turned.fromArray(project.model.turn);
+    const next = prepare(root, turned);
+
+    selected = null;
+    tattoos = [];
+    drawAll();
+    source = root;
+    turn = turned;
+    modelFiles = project.model?.files ?? null;
+    show(next);
+    if (project.color || next.textured) paint(project.color);
+    const ids = new Map([...opened].map(([id, art]) => { arts.set(nextId, art); return [id, nextId++]; }));
+    tattoos = project.tattoos.map((t) => ({ id: nextId++, ...t, art: ids.get(t.art) }));
+    saved = inFile = JSON.stringify(tattoos);
+    projectName = file.name.replace(/\.zip$/i, '').replace(/\.tattoo$/i, '').replace(/ ?\(\d+\)$/, '') || projectName;
+    drawAll();
+  });
+}
+$('project').onclick = () => $('projects').showModal();
+$('projects').addEventListener('click', (e) => { if (e.target === $('projects')) $('projects').close(); });
+$('saveProject').onclick = saveProject;
+$('openProject').onclick = () => $('projectFile').click();
+$('projectFile').onchange = (e) => { const [f] = e.target.files; e.target.value = ''; if (f) openProject(f); };
+
 $('save').onclick = () => {
+  $('projects').close();
   const was = selected;
   select(null);
   renderer.render(scene, camera);
-  canvas.toBlob((blob) => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'tattoo.png';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  });
+  canvas.toBlob((blob) => download(blob, `${projectName}.png`));
   select(was);
 };
 
 addEventListener('keydown', (e) => {
-  if ($('models').open || e.target.matches('input[type=color]')) return;
+  if ($('models').open || $('projects').open || e.target.matches('input[type=color]')) return;
   const key = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
     if (key === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     if (key === 'y') { e.preventDefault(); redo(); }
+    if (key === 's') { e.preventDefault(); saveProject(); }
+    if (key === 'o') { e.preventDefault(); $('projectFile').click(); }
     if (key === 'd' && current()) { e.preventDefault(); copy(); }
     return;
   }

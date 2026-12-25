@@ -3,7 +3,8 @@
 import { Color, DataTexture, DoubleSide, LinearFilter, LinearMipmapLinearFilter, MeshStandardMaterial, SRGBColorSpace, Vector2 } from 'three';
 import { Problem } from './model.js';
 
-export async function openImage(blob) {
+export async function openImage(file) {
+  const blob = new Blob([await file.arrayBuffer()], { type: file.type }); // stays readable if the file is moved later
   const url = URL.createObjectURL(blob);
   const img = new Image();
   img.src = url;
@@ -28,6 +29,15 @@ export async function openImage(blob) {
   small.height = Math.max(1, Math.round(canvas.height * fit));
   small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
   return {
+    /** The image as it was, for project files. Kinds that not every browser opens become PNG. */
+    async file() {
+      if (/^image\/(png|jpeg|webp|gif|svg\+xml)$/.test(blob.type)) return blob;
+      const full = document.createElement('canvas');
+      full.width = pixels.width;
+      full.height = pixels.height;
+      full.getContext('2d').putImageData(pixels, 0, 0);
+      return new Promise((r) => full.toBlob(r, 'image/png'));
+    },
     thumb: small.toDataURL(),
     aspect: canvas.width / canvas.height,
     background: background(pixels),

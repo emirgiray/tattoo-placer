@@ -23,6 +23,7 @@ The [web version](https://emirgiray.github.io/tattoo-placer/app/) needs no Blend
 - **Layers:** see every image you placed, choose one, hide it, or drag it in front of the others.
 - **Color:** pick a skin tone or any other color for the body.
 - **Model:** upload your own GLB, GLTF, FBX, OBJ or STL.
+- **Save project:** puts your tattoos, images and model in one `.tattoo` file. Open it on your phone or another computer to continue.
 - **Save picture:** downloads what you see as a PNG.
 
 Your images and models stay on your device. Nothing is uploaded to a server.

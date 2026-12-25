@@ -34,6 +34,7 @@
   <symbol id="i-shown" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
   <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
   <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1" /> <circle cx="9" cy="12" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="19" r="1" /></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
 </svg>
 
 <header>
@@ -41,7 +42,7 @@
   <button class="icon" id="undo" aria-label="Undo" title="Undo" disabled><svg><use href="#i-undo"/></svg></button>
   <button class="icon" id="redo" aria-label="Redo" title="Redo" disabled><svg><use href="#i-redo"/></svg></button>
   <button class="bar" id="model"><svg><use href="#i-model"/></svg>Model</button>
-  <button class="bar" id="save" aria-label="Save picture"><svg><use href="#i-save"/></svg><span>Save<span class="wide-only"> picture</span></span></button>
+  <button class="bar" id="project"><svg><use href="#i-file"/></svg>File</button>
 </header>
 
 <main>
@@ -131,6 +132,15 @@
   <p class="credit">Base human: <a href="https://sketchfab.com/3d-models/male-body-base-mesh-highpoly-9311f4f8fa1a4fe4bb0027ff7e8fd795">Male body base mesh (highpoly)</a> by <a href="https://sketchfab.com/mandrake_3d">Mandrake</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified. <a href="THIRD-PARTY.txt">Other licenses</a></p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
+<dialog id="projects" aria-labelledby="projectsTitle">
+  <h2 id="projectsTitle">File</h2>
+  <button class="main" id="saveProject">Save project</button>
+  <p>Downloads one file with your tattoos, images and model. Send it to your phone or another computer and open it there to continue.</p>
+  <button id="openProject">Open project</button>
+  <button id="save"><svg><use href="#i-save"/></svg>Save picture</button>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<input type="file" id="projectFile" hidden>
 <input type="file" id="image" accept="image/*" multiple hidden>
 <input type="file" id="file" multiple hidden>
 </body>

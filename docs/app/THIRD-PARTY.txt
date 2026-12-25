@@ -50,7 +50,7 @@ SOFTWARE.
 ----
 Draco decoder (draco/), Copyright The Draco Authors, Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 meshoptimizer decoder, Copyright Arseny Kapoulkine, MIT License: https://github.com/zeux/meshoptimizer
-fflate (in the FBX loader), Copyright Arjun Barrett, MIT License: https://github.com/101arrowz/fflate
+fflate (project files and the FBX loader), Copyright Arjun Barrett, MIT License: https://github.com/101arrowz/fflate
 
 ----
 Lucide icons, Copyright Lucide Contributors, ISC License: https://lucide.dev/license

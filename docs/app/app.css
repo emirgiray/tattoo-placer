@@ -100,7 +100,7 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 dialog h2{font-size:20px;font-weight:500;line-height:1.2;margin:0}
 dialog p{color:var(--soft);font-size:14px}
 dialog form{margin:0}
-dialog form button,#human{width:100%}
+dialog form button,#human,#openProject,#save{width:100%}
 .row{display:flex;align-items:center;gap:8px}
 
 /* Phones and upright tablets: controls below the body, one slider at a time */
@@ -108,7 +108,7 @@ dialog form button,#human{width:100%}
   [data-tool=move] .strip>:not(.for-move),[data-tool=rotate] .strip>:not(.for-rotate),[data-tool=size] .strip>:not(.for-size){display:none}
   .looking .edit>:not(.look){display:none}
   .looking .look{display:grid;gap:4px}
-  .wide-only,.layers{display:none}
+  .layers{display:none}
   .layering .start,.layering .edit,.layering .tones{display:none}
   .layering .layers{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
   #layerList{max-height:none;align-content:start}
