@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.webp binary
 *.jpg binary
+*.glb binary
+*.wasm binary
+docs/app/js/* linguist-generated

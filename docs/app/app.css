@@ -1,0 +1,140 @@
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);height:100dvh;background:var(--deep);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+p{margin:0}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:0;border-radius:6px;background:var(--control);white-space:nowrap;cursor:pointer;transition:background-color .14s var(--ease),color .14s var(--ease)}
+button:hover{background:var(--control-hover)}
+button:disabled{opacity:.35;pointer-events:none}
+.main{width:100%;min-height:44px;background:var(--blue);color:#fff;font-weight:500}
+.main:hover{background:var(--blue-hover)}
+
+header{display:flex;align-items:center;gap:4px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));padding-top:max(4px,env(safe-area-inset-top))}
+.name{margin-right:auto;color:var(--text);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
+.icon,.bar{background:none;color:var(--soft)}
+.icon{width:40px;padding:0}
+.icon:hover,.bar:hover{background:var(--panel);color:var(--text)}
+
+main{position:relative;min-height:0;background:var(--view)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.sides{position:absolute;right:max(12px,env(safe-area-inset-right));top:12px;display:flex;gap:1px;border-radius:6px;overflow:hidden}
+.sides button{border-radius:0;background:var(--panel);color:var(--soft);font-size:14px}
+.sides button:hover{background:var(--control);color:var(--text)}
+.help{position:absolute;left:16px;right:16px;bottom:12px;text-align:center;color:var(--soft);font-size:14px;pointer-events:none}
+#loading,#toast{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--deep);padding:8px 16px;border-radius:6px;pointer-events:none}
+#loading{top:50%}
+#toast{bottom:16px}
+
+.panel{background:var(--panel);padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));height:calc(204px + env(safe-area-inset-bottom))}
+.samples{display:flex;align-items:center;gap:8px;margin:12px 0}
+.samples span,.tones span,.row span{margin-right:auto;color:var(--soft)}
+.samples button{width:64px;height:64px;padding:4px;background:#f2f2f2}
+.samples button:hover{background:#fff}
+.samples img{display:block;width:100%;height:100%;object-fit:contain}
+.tones{display:flex;align-items:center;gap:8px;min-height:44px}
+.swatch{position:relative;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);cursor:pointer}
+.swatch[aria-pressed=true],.any.on{outline:2px solid var(--text);outline-offset:2px}
+#original{background:linear-gradient(135deg,#c99b80 50%,#6f7f8a 50%)}
+.any{background:conic-gradient(#c8504a,#c9a84a,#5a9a5c,#4a90b0,#7a62ac,#c8504a)}
+.any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.any:has(:focus-visible){outline:2px solid var(--link);outline-offset:2px}
+
+/* Layers: the top row is the tattoo in front */
+.layers{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.layers-top{display:flex;align-items:center;gap:8px;min-height:40px}
+.layers h2{margin:0 auto 0 0;color:var(--soft);font-size:15px;font-weight:400}
+#layerList{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-height:190px;overflow-y:auto;border-radius:6px;scrollbar-width:thin;scrollbar-color:var(--control) transparent}
+#layerList li{display:flex;border-radius:6px;background:var(--view)}
+#layerList button{background:none;border-radius:6px}
+#layerList :focus-visible{outline-offset:-2px;outline-color:#fff}
+#layerList .layer{flex:1;min-width:0;justify-content:flex-start;padding:4px 4px 4px 6px}
+.layer img{width:32px;height:32px;flex:none;object-fit:contain;border-radius:4px;background:#f2f2f2}
+.layer img.clear{background:#8c8c8c}
+.layer span{overflow:hidden;text-overflow:ellipsis}
+#layerList .eye,#layerList .grip{width:40px;flex:none;padding:0;color:var(--soft)}
+#layerList .grip{width:32px;cursor:grab;touch-action:none}
+#layerList li:hover{background:var(--control)}
+#layerList li.on{background:var(--blue)}
+#layerList li.on button{color:#fff}
+#layerList li.moving{background:var(--blue-hover)}
+#layerList li.off .layer{opacity:.5}
+#layersOpen{position:absolute;left:max(12px,env(safe-area-inset-left));top:12px;background:var(--panel);color:var(--soft);font-size:14px}
+
+.edit,.look,.after{display:none}
+.editing .start,.editing .tones{display:none}
+.editing .edit{display:grid;gap:8px}
+.tools,fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border-radius:6px;overflow:hidden}
+.tools button,fieldset label{border-radius:0;background:var(--control)}
+.tools button{min-height:44px;min-width:0;padding:0 4px}
+.tools button:hover{background:var(--control-hover)}
+.tools [aria-pressed=true],.tools [aria-pressed=true]:hover,fieldset label:has(:checked){background:var(--blue);color:#fff}
+.tools :focus-visible{outline-offset:-4px;outline-color:#fff}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset label{position:relative;display:grid;place-items:center;min-height:40px;font-size:14px;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset label:has(:focus-visible){outline:2px solid #fff;outline-offset:-4px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* A slider that is also its own label and value */
+.field{position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:6px;overflow:hidden;background:linear-gradient(var(--blue),var(--blue)) 0/var(--at,0%) 100% no-repeat var(--control)}
+.field span,.field output{position:relative;pointer-events:none;text-shadow:0 1px 1px rgb(0 0 0/.35)}
+.field output{font-variant-numeric:tabular-nums}
+.field input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+.field:has(:focus-visible){outline:2px solid var(--link);outline-offset:2px}
+.field:has(:disabled){opacity:.4}
+.check{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+input[type=color]:not(.any input){width:48px;height:32px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
+
+.actions{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.actions button{flex-direction:column;gap:4px;min-height:56px;padding:0;background:none;color:var(--soft);font-size:13px}
+.actions button:hover{background:var(--control);color:var(--text)}
+.actions [aria-pressed=true],.actions [aria-pressed=true]:hover{background:var(--blue);color:#fff}
+.colors{display:flex;align-items:center;gap:16px;min-height:40px}
+#lookClose{margin-left:auto}
+
+dialog{width:min(384px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:20px}
+dialog[open]{display:grid;gap:12px}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h2{font-size:20px;font-weight:500;line-height:1.2;margin:0}
+dialog p{color:var(--soft);font-size:14px}
+dialog form{margin:0}
+dialog form button,#human{width:100%}
+.row{display:flex;align-items:center;gap:8px}
+
+/* Phones and upright tablets: controls below the body, one slider at a time */
+@media(max-width:819px) and (orientation:portrait){
+  [data-tool=move] .strip>:not(.for-move),[data-tool=rotate] .strip>:not(.for-rotate),[data-tool=size] .strip>:not(.for-size){display:none}
+  .looking .edit>:not(.look){display:none}
+  .looking .look{display:grid;gap:4px}
+  .wide-only,.layers{display:none}
+  .layering .start,.layering .edit,.layering .tones{display:none}
+  .layering .layers{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+  #layerList{max-height:none;align-content:start}
+  .bar{padding:0 8px}
+}
+/* Phones on their side: the scroll bar takes some of the narrow panel */
+@media(max-width:819px) and (orientation:landscape){.tools button{gap:4px;font-size:14px}}
+@media(max-width:379px){.tones{gap:6px}.tones span{font-size:14px}}
+/* Computers and anything on its side: controls next to the body */
+@media(min-width:820px),(orientation:landscape){
+  body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(264px,30vw,304px)}
+  header{grid-column:1/-1}
+  .panel{display:flex;flex-direction:column;gap:24px;height:auto;overflow-y:auto;padding-top:16px;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--control) transparent}
+  .samples{flex-wrap:wrap;margin:24px 0 0}
+  .samples span,.tones span{width:100%}
+  .samples button{width:80px;height:80px}
+  .editing .tones{display:flex}
+  .tones{flex-wrap:wrap}
+  .editing .edit{gap:16px}
+  .strip{display:grid;gap:4px}
+  .actions{grid-template-columns:repeat(3,1fr)}
+  #lookOpen,#lookClose,#layersOpen,#layersClose{display:none}
+  body:not(.editing) #addMore{display:none}
+  .actions #copy{grid-column:1}
+  .look{display:grid;gap:4px}
+  legend{position:static;width:auto;height:auto;clip-path:none;padding:0 0 8px;color:var(--soft)}
+  .after{display:grid}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

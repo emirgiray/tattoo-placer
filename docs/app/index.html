@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tattoo Placer in your browser</title>
+<meta name="description" content="Put any image on a 3D body as a tattoo, in your browser. Works on phones, tablets and computers.">
+<meta property="og:title" content="Tattoo Placer in your browser">
+<meta property="og:description" content="Put any image on a 3D body as a tattoo.">
+<meta property="og:image" content="https://emirgiray.github.io/tattoo-placer/img/social.jpg">
+<meta name="theme-color" content="#1b1b1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d2d2d'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23f5792a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ededed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-tool="move">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M14 15H9v-5" /> <path d="M16 3h5v5" /> <path d="M21 3 9 15" /></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 14v2" /> <path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M12 8v2" /> <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" /> <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" /></symbol>
+  <symbol id="i-flipx" viewBox="0 0 24 24"><path d="M12 14v2" /> <path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M12 8v2" /> <path d="M20.288 16.703A1 1 0 0 0 22 16V8a1 1 0 0 0-1.712-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" /> <path d="M3.712 16.703A1 1 0 0 1 2 16V8a1 1 0 0 1 1.712-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" /></symbol>
+  <symbol id="i-flipy" viewBox="0 0 24 24"><path d="M10 12H8" /> <path d="M16 12h-2" /> <path d="M22 12h-2" /> <path d="M4 12H2" /> <path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" /> <path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" /></symbol>
+  <symbol id="i-ink" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="i-shown" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1" /> <circle cx="9" cy="12" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="19" r="1" /></symbol>
+</svg>
+
+<header>
+  <a class="name" href="../">Tattoo Placer</a>
+  <button class="icon" id="undo" aria-label="Undo" title="Undo" disabled><svg><use href="#i-undo"/></svg></button>
+  <button class="icon" id="redo" aria-label="Redo" title="Redo" disabled><svg><use href="#i-redo"/></svg></button>
+  <button class="bar" id="model"><svg><use href="#i-model"/></svg>Model</button>
+  <button class="bar" id="save" aria-label="Save picture"><svg><use href="#i-save"/></svg><span>Save<span class="wide-only"> picture</span></span></button>
+</header>
+
+<main>
+  <canvas id="view" aria-label="3D body. Drag to look around, tap a tattoo to edit it"></canvas>
+  <div class="sides"><button id="front">Front</button><button id="back">Back</button></div>
+  <button id="layersOpen" hidden><svg><use href="#i-layers"/></svg>Layers</button>
+  <p class="help" id="help">Drag to look around, tap a tattoo to edit it</p>
+  <p id="loading" role="status">Opening model</p>
+  <p id="toast" role="alert" hidden></p>
+</main>
+
+<section class="panel" aria-label="Controls">
+  <div class="start">
+    <button class="main" id="add"><svg><use href="#i-add"/></svg>Add Image</button>
+    <div class="samples">
+      <span>Or try one</span>
+      <button data-art="branch" aria-label="Leaf branch"><img src="art/branch.webp" alt=""></button>
+      <button data-art="moon" aria-label="Moon"><img src="art/moon.webp" alt=""></button>
+      <button data-art="band" aria-label="Diamond pattern"><img src="art/band.webp" alt=""></button>
+    </div>
+  </div>
+
+  <div class="layers" id="layers" hidden>
+    <div class="layers-top"><h2 id="layersTitle">Layers</h2><button id="addMore"><svg><use href="#i-add"/></svg>Add Image</button><button class="bar" id="layersClose">Back</button></div>
+    <ul id="layerList" aria-labelledby="layersTitle"></ul>
+    <template id="layerRow"><li>
+      <button class="layer"><img alt=""><span></span></button>
+      <button class="eye"><svg><use/></svg></button>
+      <button class="grip" title="Drag to change the order"><svg><use href="#i-grip"/></svg></button>
+    </li></template>
+  </div>
+
+  <div class="edit">
+    <div class="tools" role="group" aria-label="What dragging the tattoo does">
+      <button data-pick="move"><svg><use href="#i-move"/></svg>Move</button>
+      <button data-pick="rotate"><svg><use href="#i-rotate"/></svg>Rotate</button>
+      <button data-pick="size"><svg><use href="#i-size"/></svg>Size</button>
+    </div>
+    <div class="strip">
+      <label class="field for-rotate"><input type="range" id="rotation" min="-180" max="180" step="1"><span>Rotation</span><output id="rotationOut"></output></label>
+      <label class="field for-size"><input type="range" id="size" min="0" max="100" step="0.5"><span>Size</span><output id="sizeOut"></output></label>
+      <label class="check for-move"><input type="checkbox" id="follow">Turn with the arm or leg</label>
+    </div>
+    <div class="actions">
+      <button id="mirror" title="Linked copy on the other side of the body"><svg><use href="#i-mirror"/></svg>Mirror</button>
+      <button id="flipX" title="Flip left to right"><svg><use href="#i-flipx"/></svg>Flip X</button>
+      <button id="flipY" title="Flip top to bottom"><svg><use href="#i-flipy"/></svg>Flip Y</button>
+      <button id="lookOpen"><svg><use href="#i-ink"/></svg>Ink</button>
+      <button id="copy"><svg><use href="#i-copy"/></svg>Copy</button>
+      <button id="remove"><svg><use href="#i-delete"/></svg>Delete</button>
+    </div>
+    <div class="look">
+      <fieldset>
+        <legend>Background</legend>
+        <label><input type="radio" name="background" value="white"><span>No white</span></label>
+        <label><input type="radio" name="background" value="black"><span>No black</span></label>
+        <label><input type="radio" name="background" value="keep"><span>Keep</span></label>
+      </fieldset>
+      <label class="field "><input type="range" id="strength" min="0.5" max="8" step="0.1"><span>Strength</span><output id="strengthOut"></output></label>
+      <label class="field "><input type="range" id="opacity" min="0.1" max="1" step="0.01"><span>Opacity</span><output id="opacityOut"></output></label>
+      <div class="colors">
+        <label class="check"><input type="checkbox" id="color">Image colors</label>
+        <label class="check" id="inkRow">Ink<input type="color" id="ink"></label>
+        <button class="bar" id="lookClose">Back</button>
+      </div>
+    </div>
+    <div class="after"><button id="done">Done</button></div>
+  </div>
+
+  <div class="tones" role="group" aria-label="Body color"><span>Body color</span>
+    <button class="swatch" id="original" aria-label="Original colors" title="Original colors" hidden></button>
+    <button class="swatch" data-skin="#e8c4ad" aria-label="Light"></button>
+    <button class="swatch" data-skin="#c99b80" aria-label="Medium"></button>
+    <button class="swatch" data-skin="#a06c4b" aria-label="Tan"></button>
+    <button class="swatch" data-skin="#6b4430" aria-label="Dark"></button>
+    <button class="swatch" data-skin="#d8d5cf" aria-label="Clay"></button>
+    <label class="swatch any" title="Any color"><input type="color" id="anyColor" value="#c99b80" aria-label="Any color"></label>
+  </div>
+</section>
+
+<dialog id="models" aria-labelledby="modelsTitle">
+  <h2 id="modelsTitle">Model</h2>
+  <button class="main" id="choose">Upload your model</button>
+  <p>GLB, GLTF, FBX, OBJ or STL. Your files stay on this device.</p>
+  <button id="human">Use the base human</button>
+  <div class="row"><span>Facing the wrong way?</span><button id="tilt">Tilt</button><button id="spin">Turn</button></div>
+  <p class="credit">Base human: <a href="https://sketchfab.com/3d-models/male-body-base-mesh-highpoly-9311f4f8fa1a4fe4bb0027ff7e8fd795">Male body base mesh (highpoly)</a> by <a href="https://sketchfab.com/mandrake_3d">Mandrake</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified. <a href="THIRD-PARTY.txt">Other licenses</a></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<input type="file" id="image" accept="image/*" multiple hidden>
+<input type="file" id="file" multiple hidden>
+</body>
+</html>

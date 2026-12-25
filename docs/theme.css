@@ -1,0 +1,15 @@
+/* Shared by the website and the web app. Neutral greys, blue controls, orange only for what is selected. */
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/plex-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:500;font-display:swap;src:url(fonts/plex-sans-500.woff2) format("woff2")}
+:root{
+  --deep:#1b1b1b;--page:#232323;--panel:#2d2d2d;--view:#3a3a3a;--control:#474747;--control-hover:#545454;
+  --text:#ededed;--soft:#b8b8b8;--muted:#999;--line:rgb(237 237 237/.09);
+  --blue:#4772b3;--blue-hover:#527fc4;--link:#8fb4ea;--orange:#f5792a;
+  --font:"Plex",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;color:var(--text);font:400 15px/1.45 var(--font)}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
