@@ -132,6 +132,7 @@ const undo = () => travel(past, future), redo = () => travel(future, past);
 const caster = new Raycaster();
 function aim(x, y) {
   const r = canvas.getBoundingClientRect();
+  camera.updateMatrixWorld(); // it may have moved since the last picture was drawn
   caster.setFromCamera(new Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), camera);
   return caster;
 }
